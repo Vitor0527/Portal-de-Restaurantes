@@ -1,0 +1,20 @@
+:root {
+    font-family: system-ui, sans-serif;
+    color: #182c24;
+    background: #f6f8f7;
+    line-height: 1.6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.site-header, main, footer { padding: 1.5rem max(1.25rem, calc((100% - 64rem) / 2)); }
+.site-header { background: #153e31; }
+.brand { color: white; font-size: 1.15rem; font-weight: 700; text-decoration: none; }
+a:focus-visible { outline: 3px solid #e8bd60; outline-offset: 6px; }
+.intro { padding-block: clamp(2rem, 7vw, 5rem); max-width: 44rem; }
+.eyebrow { color: #466357; font-weight: 600; }
+h1 { font-size: clamp(2.25rem, 6vw, 4rem); line-height: 1.1; margin-block: 1rem; }
+h2 { font-size: 1.35rem; }
+p { font-size: 1rem; }
+.notice { padding: 1.5rem; background: white; border: 1px solid #cad7d0; border-radius: .5rem; }
+.notice h2 { margin-top: 0; }
+footer { margin-top: 2rem; color: #466357; }
