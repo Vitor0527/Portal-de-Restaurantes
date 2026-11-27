@@ -7,7 +7,8 @@
         <p>Um espaço para descobrir restaurantes e conhecer diferentes tipos de cozinha.</p>
     </section>
     <section class="notice" aria-labelledby="catalogue-title">
-        <h2 id="catalogue-title">O nosso catálogo está a ser preparado</h2>
-        <p>Em breve poderá explorar restaurantes, consultar os seus detalhes e pesquisar por categoria.</p>
+        <h2 id="catalogue-title">Uma cozinha para cada vontade</h2>
+        <p>Explore o catálogo, descubra os tipos de cozinha e encontre um restaurante para a sua próxima refeição.</p>
+        <div class="actions"><a class="button" href="{{ route('restaurants.index') }}">Explorar restaurantes</a><a class="button secondary" href="{{ route('categories.index') }}">Ver tipos de cozinha</a></div>
     </section>
 @endsection

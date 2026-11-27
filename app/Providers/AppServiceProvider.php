@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\Restaurant;
+use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +22,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Paginator::defaultView('pagination.simple');
+
+        View::composer('layouts.public', function ($view) {
+            $view->with('featuredRestaurant', Restaurant::with('category')->inRandomOrder()->first());
+        });
     }
 }

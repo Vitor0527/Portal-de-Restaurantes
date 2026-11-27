@@ -7,10 +7,35 @@
     <link rel="stylesheet" href="{{ asset('css/site.css') }}">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Saltar para o conteúdo</a>
     <header class="site-header">
         <a class="brand" href="{{ route('home') }}">Portal de Restaurantes</a>
+        <nav aria-label="Navegação principal">
+            <a href="{{ route('restaurants.index') }}">Restaurantes</a>
+            <a href="{{ route('categories.index') }}">Categorias</a>
+            <a href="{{ route('contact') }}">Contactos</a>
+            @auth
+                <a href="{{ route('dashboard') }}">{{ auth()->user()->name }}</a>
+                @if(auth()->user()->is_admin)<a href="{{ route('admin.dashboard') }}">Administração</a>@endif
+                <form method="POST" action="{{ route('logout') }}">@csrf<button class="nav-button">Sair</button></form>
+            @else
+                <a href="{{ route('login') }}">Entrar</a>
+                <a href="{{ route('register') }}">Criar conta</a>
+            @endauth
+        </nav>
     </header>
-    <main id="main-content">@yield('content')</main>
+    <main id="main-content">
+        @if($errors->any())
+            <div class="errors" role="alert"><p>Verifique os seguintes campos:</p><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
+        @endif
+        @yield('content')
+        @if($featuredRestaurant && request()->routeIs('home', 'restaurants.*', 'categories.*', 'contact'))
+            <aside class="featured" aria-labelledby="featured-title">
+                <div><p class="eyebrow">Uma sugestão para descobrir</p><h2 id="featured-title">{{ $featuredRestaurant->name }}</h2><p>{{ $featuredRestaurant->category->name }} · {{ $featuredRestaurant->city }}</p></div>
+                <a class="button" href="{{ route('restaurants.show', $featuredRestaurant) }}">Conhecer restaurante</a>
+            </aside>
+        @endif
+    </main>
     <footer>Projeto académico · Aplicações Centradas em Redes</footer>
 </body>
 </html>
