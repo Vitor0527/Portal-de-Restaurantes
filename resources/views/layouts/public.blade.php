@@ -25,6 +25,8 @@
         </nav>
     </header>
     <main id="main-content">
+        @if(session('status'))<p class="notice success" role="status">{{ session('status') }}</p>@endif
+        @if(session('warning'))<p class="notice warning" role="alert">{{ session('warning') }}</p>@endif
         @if($errors->any())
             <div class="errors" role="alert"><p>Verifique os seguintes campos:</p><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
         @endif
