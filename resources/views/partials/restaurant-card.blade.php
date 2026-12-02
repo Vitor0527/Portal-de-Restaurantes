@@ -8,6 +8,6 @@
         <p class="eyebrow">{{ $restaurant->category->name }} · {{ $restaurant->city }}</p>
         <h2><a href="{{ route('restaurants.show', $restaurant) }}">{{ $restaurant->name }}</a></h2>
         <p>{{ Str::limit($restaurant->description, 110) }}</p>
-        <p aria-label="Nível de preço {{ $restaurant->price_range }} de 4">{{ str_repeat('€', $restaurant->price_range) }}</p>
+        <p class="price-tag" aria-label="Nível de preço {{ $restaurant->price_range }} de 4">{{ str_repeat('€', $restaurant->price_range) }}</p>
     </div>
 </article>
