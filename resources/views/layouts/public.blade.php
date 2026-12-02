@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Portal de Restaurantes')</title>
-    <link rel="stylesheet" href="{{ asset('css/site.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v={{ hash_file('sha256', public_path('css/site.css')) }}">
 </head>
 <body>
     <a class="skip-link" href="#main-content">Saltar para o conteúdo</a>
